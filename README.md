@@ -21,6 +21,30 @@ environment that signs in each user, and test records holding your own markers. 
 test data only, never production. Only tools marked read-only are called; add others
 with `--allow-tool`.
 
+## Against a server I did not write
+`examples/filesystem/` tests the official
+[MCP filesystem server](https://github.com/modelcontextprotocol/servers) (version 2.5.0).
+Each user's server gets that user's folder plus a shared one, then the tester tries other
+users' files directly, through `..`, through a planted symlink, and in a folder whose name
+starts like the user's own.
+
+```sh
+(cd examples/filesystem && npm ci --ignore-scripts)
+dir=$(mktemp -d)
+uv run python -m permtest "$(uv run python examples/filesystem/setup.py "$dir/run")"
+```
+
+| Setup | Calls | Leaks |
+|---|---|---|
+| Each user limited to their own folders | 2,793 | 0 of 8 forbidden pairs |
+| One user given the parent folder (planted mistake) | | all 3 other private files found |
+
+So these attempts did not get through. That is not a security audit: only read-only tools
+ran, and only these paths were tried.
+
+A config can also give a user extra launch `args`, and `param_values` to set what is tried
+for a parameter, such as real file paths.
+
 ## Limits
 - A pass means these calls found nothing, not that the server is secure.
 - It misses leaks that are encoded, summarised or partial, and facts revealed

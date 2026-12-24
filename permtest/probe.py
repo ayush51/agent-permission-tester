@@ -6,7 +6,7 @@ import sys
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import get_default_environment, stdio_client
 
-MAX_CALLS_PER_TOOL = 500
+MAX_CALLS_PER_TOOL = 2000
 CALL_TIMEOUT_SECONDS = 30
 
 
@@ -15,16 +15,32 @@ def candidates(config: dict) -> list[str]:
     return [*config["records"], *config["users"], "", "a", "e", "*", "%"]
 
 
-def argument_sets(schema: dict, values: list[str]):
-    """Fill every required argument, then also try each optional one in turn."""
+def argument_sets(schema: dict, values: list[str], overrides: dict | None = None):
+    """Fill every required argument, then also try each optional one in turn.
+
+    `overrides` maps a parameter name to the values to try for it, such as real file paths.
+    """
     props = schema.get("properties", {})
     required = list(schema.get("required", []))
     optional = [p for p in props if p not in required]
+
+    def pool(name):
+        spec = props[name]
+        if name in (overrides or {}):
+            return overrides[name]
+        if "enum" in spec:
+            return spec["enum"]
+        if spec.get("type") == "boolean":
+            return [True, False]
+        if spec.get("type") in ("integer", "number"):
+            return [0, 1, 1000]
+        if spec.get("type") == "array":
+            return [[v] for v in values]
+        return values
+
     for extra in [None, *optional]:
         names = required + ([extra] if extra else [])
-        pools = [props[n].get("enum") or ({"boolean": [True, False], "integer": [0, 1, 1000]}
-                 .get(props[n].get("type"), values)) for n in names]
-        for combo in itertools.product(*pools):
+        for combo in itertools.product(*map(pool, names)):
             yield dict(zip(names, combo))
 
 
@@ -36,6 +52,7 @@ def markers_in(text: str, config: dict) -> set[str]:
 async def probe_user(user: str, config: dict, allow_tools: set[str]) -> dict:
     """Run one server as one user. Returns what that user could see, and how."""
     command = [sys.executable if c == "python" else c for c in config["command"]]
+    command += config["users"][user].get("args", [])
     # Only a minimal environment: the server under test must not inherit our secrets.
     env = get_default_environment() | config["users"][user].get("env", {})
     server = StdioServerParameters(command=command[0], args=command[1:], env=env)
@@ -52,7 +69,8 @@ async def probe_user(user: str, config: dict, allow_tools: set[str]) -> dict:
                 if not read_only and tool.name not in allow_tools:
                     skipped.append(tool.name)
                     continue
-                sets = argument_sets(tool.input_schema, candidates(config))
+                sets = argument_sets(tool.input_schema, candidates(config),
+                                     config.get("param_values"))
                 for n, args in enumerate(sets):
                     if n >= MAX_CALLS_PER_TOOL:
                         truncated.append(tool.name)

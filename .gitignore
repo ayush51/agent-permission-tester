@@ -5,3 +5,4 @@ __pycache__/
 PLAN.md
 report.json
 CLAUDE.md
+node_modules/
