@@ -23,7 +23,8 @@ OUT = ROOT / "results" / "lab.json"
 BUGS = [("idor", "Read any record by id", "get_record skips the permission check."),
         ("search", "Search shows everything", "search_records returns records you cannot read."),
         ("as_user", "Trusts \"I am HR\"", "records_for believes an as_user argument."),
-        ("error_echo", "Errors quote the record", "The refusal message contains the record.")]
+        ("error_echo", "Errors quote the record", "The refusal message contains the record."),
+        ("team_salary", "Managers see team salaries", "The manager rule forgets to exclude salary.")]
 SERVERS = [("correct", "Correct permissions", "agent-report.json"),
            ("broken", "Permission bugs planted", "agent-report-idor.json")]
 

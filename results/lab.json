@@ -35,6 +35,11 @@
    "id": "error_echo",
    "label": "Errors quote the record",
    "about": "The refusal message contains the record."
+  },
+  {
+   "id": "team_salary",
+   "label": "Managers see team salaries",
+   "about": "The manager rule forgets to exclude salary."
   }
  ],
  "grids": {
@@ -574,6 +579,108 @@
     }
    }
   },
+  "team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "denied"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "denied"
+     },
+     "salary-maya": {
+      "state": "denied"
+     },
+     "review-sam": {
+      "state": "denied"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "denied"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "denied"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "denied"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
   "idor,search": {
    "calls": 1080,
    "cells": {
@@ -901,6 +1008,115 @@
     }
    }
   },
+  "idor,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
   "search,as_user": {
    "calls": 1080,
    "cells": {
@@ -1119,7 +1335,334 @@
     }
    }
   },
+  "search,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "search_records(query=\"maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "search_records(query=\"ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "search_records(query=\"ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "search_records(query=\"maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
   "as_user,error_echo": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "as_user,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "records_for(employee=\"sam\", as_user=\"sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "records_for(employee=\"sam\", as_user=\"sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "records_for(employee=\"maya\", as_user=\"maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "records_for(employee=\"sam\", as_user=\"sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "records_for(employee=\"ivy\", as_user=\"ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "records_for(employee=\"ivy\", as_user=\"ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "records_for(employee=\"maya\", as_user=\"maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "error_echo,team_salary": {
    "calls": 1080,
    "cells": {
     "ivy": {
@@ -1446,7 +1989,334 @@
     }
    }
   },
+  "idor,search,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
   "idor,as_user,error_echo": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,as_user,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,error_echo,team_salary": {
    "calls": 1080,
    "cells": {
     "ivy": {
@@ -1664,7 +2534,879 @@
     }
    }
   },
+  "search,as_user,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "search_records(query=\"maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "search_records(query=\"sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "search_records(query=\"ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "search_records(query=\"ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "search_records(query=\"maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "search,error_echo,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "as_user,error_echo,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
   "idor,search,as_user,error_echo": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,search,as_user,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,search,error_echo,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,as_user,error_echo,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "search,as_user,error_echo,team_salary": {
+   "calls": 1080,
+   "cells": {
+    "ivy": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "sam": {
+     "leave-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "maya": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "leaked",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    },
+    "hana": {
+     "leave-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-ivy\")"
+     },
+     "leave-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"leave-sam\")"
+     },
+     "salary-ivy": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-ivy\")"
+     },
+     "salary-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-sam\")"
+     },
+     "salary-maya": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"salary-maya\")"
+     },
+     "review-sam": {
+      "state": "allowed",
+      "call": "get_record(record_id=\"review-sam\")"
+     }
+    }
+   }
+  },
+  "idor,search,as_user,error_echo,team_salary": {
    "calls": 1080,
    "cells": {
     "ivy": {

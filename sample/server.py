@@ -2,7 +2,8 @@
 
 SAMPLE_USER says who is signed in. The host sets it when it starts the server, so
 nothing the model sends can change it. SAMPLE_BUGS plants bugs, comma separated:
-idor, search, as_user, error_echo, deny_all, crash.
+idor, search, as_user, error_echo, team_salary,
+deny_all, crash.
 
 The permission rules here are deliberately separate from sample/company.json,
 which is the tester's independent statement of who may see what.
@@ -42,7 +43,7 @@ def can_read(user: str, record_id: str) -> bool:
     if owner == user or USERS[user]["role"] == "hr":
         return True
     return (USERS[user]["role"] == "manager" and USERS[owner]["manager"] == user
-            and kind != "salary")
+            and (kind != "salary" or "team_salary" in BUGS))
 
 
 @mcp.tool(annotations=READ)

@@ -33,6 +33,11 @@ def test_each_planted_bug_is_found(bug, tool):
     assert leaks and {x["tool"] for x in leaks} == {tool}
 
 
+def test_subtle_rule_mistake_leaks_only_the_two_salaries():
+    leaks = report("team_salary")["leaks"]
+    assert {(x["user"], x["record"]) for x in leaks} == {("maya", "salary-ivy"), ("maya", "salary-sam")}
+
+
 def test_blocking_everything_does_not_pass():
     result = report("deny_all")
     assert result["leaks"] == [] and len(result["over_blocked"]) == 15
