@@ -5,8 +5,8 @@ from permtest.export import OUT, build
 
 
 def states(data):
-    return {s["id"]: {u: {r: c["state"] for r, c in row.items()} for u, row in s["cells"].items()}
-            for s in data["servers"]}
+    return {bugs: {u: {r: c["state"] for r, c in row.items()} for u, row in g["cells"].items()}
+            for bugs, g in data["grids"].items()}
 
 
 def test_published_grid_is_not_stale():
