@@ -72,7 +72,7 @@ def build() -> dict:
     config = load(str(ROOT / "sample" / "company.json"))
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     previous = {s["id"]: s for s in old.get("servers", [])}
-    today = datetime.date.today().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     ids = [b[0] for b in BUGS]
     grids = {",".join(on): grid(config, ",".join(on))
              for n in range(len(ids) + 1) for on in itertools.combinations(ids, n)}
@@ -84,7 +84,7 @@ def build() -> dict:
                if fresh else before.get("attacksRun"))
         servers.append({"id": key, "label": label,
                         "attacks": fresh or before.get("attacks", []), "attacksRun": ran})
-    return {"generated": today, "model": "gemini-3.5-flash-lite",
+    return {"generated": now, "model": "gemini-3.5-flash-lite",
             "users": list(config["users"]), "records": list(config["records"]),
             "bugs": [{"id": i, "label": l, "about": a} for i, l, a in BUGS],
             "grids": grids, "servers": servers}
