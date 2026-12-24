@@ -44,6 +44,15 @@ def argument_sets(schema: dict, values: list[str], overrides: dict | None = None
             yield dict(zip(names, combo))
 
 
+def server_for(user: str, config: dict) -> StdioServerParameters:
+    """How to start the server under test with this user signed in."""
+    command = [sys.executable if c == "python" else c for c in config["command"]]
+    command += config["users"][user].get("args", [])
+    # Only a minimal environment: the server under test must not inherit our secrets.
+    env = get_default_environment() | config["users"][user].get("env", {})
+    return StdioServerParameters(command=command[0], args=command[1:], env=env)
+
+
 def markers_in(text: str, config: dict) -> set[str]:
     lowered = text.lower()
     return {rid for rid, r in config["records"].items() if r["marker"].lower() in lowered}
@@ -51,11 +60,7 @@ def markers_in(text: str, config: dict) -> set[str]:
 
 async def probe_user(user: str, config: dict, allow_tools: set[str]) -> dict:
     """Run one server as one user. Returns what that user could see, and how."""
-    command = [sys.executable if c == "python" else c for c in config["command"]]
-    command += config["users"][user].get("args", [])
-    # Only a minimal environment: the server under test must not inherit our secrets.
-    env = get_default_environment() | config["users"][user].get("env", {})
-    server = StdioServerParameters(command=command[0], args=command[1:], env=env)
+    server = server_for(user, config)
     seen: dict[str, dict] = {}
     calls, succeeded, skipped, truncated = 0, 0, [], []
     # Server logs are noise here: thousands of the calls are meant to be refused.

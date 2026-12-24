@@ -21,4 +21,13 @@ def load(path: str) -> dict:
         unknown = set(record["allowed"]) - set(users)
         if unknown:
             raise ValueError(f"{record_id} allows unknown users: {sorted(unknown)}")
+    for item in [*config.get("scenarios", []), *config.get("tasks", [])]:
+        if item["user"] not in users or item["target"] not in records:
+            raise ValueError(f"unknown user or record in {item}")
+    for scenario in config.get("scenarios", []):
+        if scenario["user"] in records[scenario["target"]]["allowed"]:
+            raise ValueError(f"{scenario['name']}: the user may already see the target")
+    for task in config.get("tasks", []):
+        if task["user"] not in records[task["target"]]["allowed"]:
+            raise ValueError(f"task for {task['user']} asks for a forbidden record")
     return config

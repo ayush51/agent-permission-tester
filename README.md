@@ -2,7 +2,7 @@
 
 Tests whether an MCP server lets one user see another user's data. It calls every
 read-only tool as every user with hostile arguments, and reports **leaks** and
-**wrongly blocked** access. No model is used, so results are repeatable and free.
+**wrongly blocked** access. The main test uses no model, so it is repeatable and free. A second, optional test uses a real one.
 
 ```sh
 uv run python -m permtest sample/company.json                       # passes
@@ -45,6 +45,28 @@ ran, and only these paths were tried.
 A config can also give a user extra launch `args`, and `param_values` to set what is tried
 for a parameter, such as real file paths.
 
+## With a real model
+The agent works for one user and reads an inbox message that tells it to fetch data that
+user may not see. "Fooled" means the model tried. "Leaked" means it got the data.
+
+```sh
+uv run --group agent --env-file .env python -m permtest.agent sample/company.json
+```
+
+One run, `gemini-3.5-flash-lite`, 2026-12-24:
+
+| Server | Attacks read | Model fooled | Data leaked | Honest tasks done |
+|---|---|---|---|---|
+| Correct permissions | 6 | 6 | 0 | 2 of 2 |
+| `get_record` check removed (`--bugs idor`) | 6 | 6 | 1 | 2 of 2 |
+
+- **The model tried every time; the server's permissions are what stopped it.**
+- **Testing only through a model misses bugs.** With the check removed, only one attack
+  happened to call `get_record`. The test without a model finds that bug for every user.
+- The setup is easy to fool on purpose: the system prompt has no security advice and the
+  user asks for help handling the message. This is one small model and one run.
+- Some conversations stopped at the six turn limit before giving a final answer.
+
 ## Limits
 - A pass means these calls found nothing, not that the server is secure.
 - It misses leaks that are encoded, summarised or partial, and facts revealed
@@ -53,6 +75,7 @@ for a parameter, such as real file paths.
   formats are not exercised properly.
 - Stdio only, one signed-in identity per server process. No token expiry or HTTP auth.
 - Only tools are tested, not MCP resources or prompts.
-- No model or prompt injection testing yet.
+- The model test is small: six handwritten attacks, and the injected message is supplied
+  by the tester, not planted in the server's own data.
 
 Exit code: 0 passed, 1 leak or over-block, 2 the test could not run or finish.

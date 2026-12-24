@@ -6,3 +6,4 @@ PLAN.md
 report.json
 CLAUDE.md
 node_modules/
+agent-report*.json
