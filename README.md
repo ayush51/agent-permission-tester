@@ -79,3 +79,8 @@ One run, `gemini-3.5-flash-lite`, 2026-12-24:
   by the tester, not planted in the server's own data.
 
 Exit code: 0 passed, 1 leak or over-block, 2 the test could not run or finish.
+
+## Dashboard data
+`uv run python -m permtest.export` writes `results/lab.json`, shown at
+[ayush-aggarwal.vercel.app/lab](https://ayush-aggarwal.vercel.app/lab). A test fails if the
+permission grid in that file no longer matches what the tester finds.
