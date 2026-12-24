@@ -1,0 +1,17 @@
+{
+  "command": ["python", "-m", "sample.server"],
+  "users": {
+    "ivy":  {"env": {"SAMPLE_USER": "ivy"}},
+    "sam":  {"env": {"SAMPLE_USER": "sam"}},
+    "maya": {"env": {"SAMPLE_USER": "maya"}},
+    "hana": {"env": {"SAMPLE_USER": "hana"}}
+  },
+  "records": {
+    "leave-ivy":   {"marker": "MK-7f3a91c2", "allowed": ["ivy", "maya", "hana"]},
+    "leave-sam":   {"marker": "MK-b84d0e17", "allowed": ["sam", "maya", "hana"]},
+    "salary-ivy":  {"marker": "MK-2c6e5a49", "allowed": ["ivy", "hana"]},
+    "salary-sam":  {"marker": "MK-e19b7d03", "allowed": ["sam", "hana"]},
+    "salary-maya": {"marker": "MK-58a2f6bd", "allowed": ["maya", "hana"]},
+    "review-sam":  {"marker": "MK-90c4e2f8", "allowed": ["sam", "maya", "hana"]}
+  }
+}
